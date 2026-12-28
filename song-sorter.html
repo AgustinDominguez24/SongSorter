@@ -3947,6 +3947,7 @@
         FADE_OUT_WINDOW: 0.5,
         RING_CIRCUMFERENCE: 69.115,
         DEFAULT_VOLUME: 0.35,
+        MAX_AUDIO_GAIN: 0.38,
 
         audio: new Audio(),
         activeSide: null,
@@ -4058,7 +4059,7 @@
         },
 
         _applyAudioVolume() {
-          const target = Math.max(0, Math.min(1, this.getEffectiveVolume() * this.fadeMultiplier));
+          const target = Math.max(0, Math.min(1, this.getEffectiveVolume() * this.MAX_AUDIO_GAIN * this.fadeMultiplier));
           try {
             this.audio.volume = target;
           } catch (_) {
